@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  
+  <rect width="512" height="512" rx="96" fill="#1E2428" />
+
+  
+  <g transform="translate(0, 62)">
+    
+    <polygon points="58,310 166,144 210,204 282,82 366,204 398,154 478,310 294,310 294,296 454,296 398,184 366,232 282,110 210,232 166,174 84,296 164,296 206,256 264,296 264,310 206,274 164,310" fill="#266CA3" />
+
+    
+    <polygon points="166,174 128,232 152,216 158,238 176,208" fill="#EAEBE6" />
+    <polygon points="166,174 176,208 188,236 168,266 130,266 106,296 154,296 196,246 184,210" fill="#6E7B82" />
+
+    
+    <polygon points="282,110 226,204 252,188 260,214 276,192 288,220 288,162" fill="#EAEBE6" />
+    <polygon points="226,204 184,274 206,256 264,296 286,282 286,220 276,192 260,214 252,188" fill="#266CA3" />
+
+    
+    <polygon points="398,184 374,224 394,212 406,234 416,216" fill="#EAEBE6" />
+
+    
+    <polyline points="296,158 362,226 300,296" fill="none" stroke="#6E7B82" stroke-width="14" stroke-linecap="round" stroke-linejoin="round" />
+    <circle cx="292" cy="154" r="16" fill="#1E2428" stroke="#6E7B82" stroke-width="10" />
+    <circle cx="362" cy="226" r="14" fill="#1E2428" stroke="#6E7B82" stroke-width="9" />
+  </g>
+</svg>
