@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Wasatch Systems | Automated Intake & Quoting for Independent Shops</title>
+  <title>Wasatch Systems | Shop Websites & Automated Intake for Independent Shops</title>
   <link rel="icon" type="image/svg+xml" href="favicon.svg" />
   <style>
     :root {
@@ -41,10 +41,10 @@
     /* Navigation */
     header {
       border-bottom: 1px solid var(--border);
-      padding: 18px 0;
+      padding: 16px 0;
       position: sticky;
       top: 0;
-      background: rgba(12, 14, 18, 0.9);
+      background: rgba(12, 14, 18, 0.92);
       backdrop-filter: blur(10px);
       z-index: 100;
     }
@@ -58,19 +58,20 @@
 
     .brand {
       font-weight: 700;
-      font-size: 1.1rem;
-      letter-spacing: 0.04em;
+      font-size: 1.05rem;
+      letter-spacing: 0.05em;
       text-transform: uppercase;
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 12px;
+      color: var(--text);
+      text-decoration: none;
     }
 
-    .brand-dot {
-      width: 10px;
-      height: 10px;
-      background: var(--accent);
-      border-radius: 2px;
+    .brand svg {
+      width: 34px;
+      height: 34px;
+      flex-shrink: 0;
     }
 
     .nav-actions {
@@ -78,6 +79,17 @@
       align-items: center;
       gap: 10px;
     }
+
+    .nav-link {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 500;
+      padding: 6px 10px;
+      transition: color 0.2s;
+    }
+
+    .nav-link:hover { color: var(--text); }
 
     .nav-cta {
       background: var(--surface-alt);
@@ -93,20 +105,20 @@
 
     .nav-cta:hover { border-color: var(--accent); }
 
-    @media (max-width: 600px) {
-      .nav-email { display: none; }
+    @media (max-width: 720px) {
+      .nav-email, .nav-link { display: none; }
     }
 
     /* Hero */
     .hero {
-      padding: 76px 0 60px;
+      padding: 80px 0 64px;
       border-bottom: 1px solid var(--border);
     }
 
     .badge {
       display: inline-block;
       font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-size: 0.8rem;
+      font-size: 0.78rem;
       color: var(--accent);
       background: rgba(59, 130, 246, 0.12);
       border: 1px solid rgba(59, 130, 246, 0.3);
@@ -116,10 +128,10 @@
     }
 
     h1 {
-      font-size: clamp(2.1rem, 4.5vw, 3.2rem);
-      line-height: 1.15;
+      font-size: clamp(2.1rem, 4.5vw, 3.25rem);
+      line-height: 1.14;
       font-weight: 800;
-      max-width: 820px;
+      max-width: 840px;
       margin-bottom: 20px;
       letter-spacing: -0.02em;
     }
@@ -127,7 +139,7 @@
     .hero p {
       font-size: 1.12rem;
       color: var(--muted);
-      max-width: 680px;
+      max-width: 690px;
       margin-bottom: 32px;
     }
 
@@ -164,18 +176,19 @@
       font-size: 0.98rem;
       border: 1px solid var(--border);
       display: inline-block;
+      transition: border-color 0.2s;
     }
 
     .btn-secondary:hover { border-color: var(--muted); }
 
     /* Sections */
     section {
-      padding: 64px 0;
+      padding: 68px 0;
       border-bottom: 1px solid var(--border);
     }
 
     h2 {
-      font-size: 1.65rem;
+      font-size: 1.7rem;
       margin-bottom: 12px;
       letter-spacing: -0.01em;
     }
@@ -183,7 +196,7 @@
     .section-sub {
       color: var(--muted);
       margin-bottom: 36px;
-      max-width: 660px;
+      max-width: 680px;
     }
 
     /* 3-Step Pipeline Cards */
@@ -197,25 +210,52 @@
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 8px;
-      padding: 24px;
+      padding: 26px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .card.featured {
+      border-color: rgba(59, 130, 246, 0.55);
+      background: linear-gradient(180deg, rgba(59, 130, 246, 0.06) 0%, var(--surface) 100%);
     }
 
     .step-num {
       font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-size: 0.82rem;
+      font-size: 0.8rem;
       color: var(--accent);
       margin-bottom: 10px;
       display: block;
     }
 
     .card h3 {
-      font-size: 1.12rem;
+      font-size: 1.15rem;
       margin-bottom: 10px;
     }
 
     .card p {
       color: var(--muted);
       font-size: 0.95rem;
+    }
+
+    .card-list {
+      list-style: none;
+      margin-top: 18px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+      font-size: 0.88rem;
+      color: var(--text);
+    }
+
+    .card-list li {
+      padding: 4px 0;
+    }
+
+    .card-list li::before {
+      content: "→ ";
+      color: var(--accent);
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
     }
 
     /* Interactive Demo Box */
@@ -248,6 +288,7 @@
       border-radius: 5px;
       font-size: 0.82rem;
       cursor: pointer;
+      transition: border-color 0.2s;
     }
 
     .preset-btn:hover { border-color: var(--accent); }
@@ -302,6 +343,7 @@
     .kv-row {
       display: flex;
       justify-content: space-between;
+      gap: 12px;
       padding: 8px 0;
       border-bottom: 1px solid var(--border);
       font-size: 0.9rem;
@@ -382,12 +424,27 @@
 
   <header>
     <div class="container nav-inner">
-      <div class="brand">
-        <span class="brand-dot"></span>
+      <a href="#" class="brand">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" aria-hidden="true">
+          <rect width="512" height="512" rx="96" fill="#1E2428"/>
+          <g transform="translate(0, 62)">
+            <polygon points="58,310 166,144 210,204 282,82 366,204 398,154 478,310 294,310 294,296 454,296 398,184 366,232 282,110 210,232 166,174 84,296 164,296 206,256 264,296 264,310 206,274 164,310" fill="#266CA3"/>
+            <polygon points="166,174 128,232 152,216 158,238 176,208" fill="#EAEBE6"/>
+            <polygon points="166,174 176,208 188,236 168,266 130,266 106,296 154,296 196,246 184,210" fill="#6E7B82"/>
+            <polygon points="282,110 226,204 252,188 260,214 276,192 288,220 288,162" fill="#EAEBE6"/>
+            <polygon points="226,204 184,274 206,256 264,296 286,282 286,220 276,192 260,214 252,188" fill="#266CA3"/>
+            <polygon points="398,184 374,224 394,212 406,234 416,216" fill="#EAEBE6"/>
+            <polyline points="296,158 362,226 300,296" fill="none" stroke="#6E7B82" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="292" cy="154" r="16" fill="#1E2428" stroke="#6E7B82" stroke-width="10"/>
+            <circle cx="362" cy="226" r="14" fill="#1E2428" stroke="#6E7B82" stroke-width="9"/>
+          </g>
+        </svg>
         Wasatch Systems
-      </div>
+      </a>
       <div class="nav-actions">
-        <a href="mailto:harlan@wasatchsys.com?subject=Shop%20Intake%20Walkthrough" class="nav-cta nav-email">harlan@wasatchsys.com</a>
+        <a href="#services" class="nav-link">What We Build</a>
+        <a href="#live-demo" class="nav-link">Live Demo</a>
+        <a href="mailto:harlan@wasatchsys.com?subject=Shop%20Website%20%26%20Intake%20Walkthrough" class="nav-cta nav-email">harlan@wasatchsys.com</a>
         <a href="#request-quote" class="btn-primary" onclick="focusQuoteForm()" style="padding: 8px 16px; font-size: 0.9rem;">Request a Quote</a>
       </div>
     </div>
@@ -396,10 +453,10 @@
   <main class="container">
     <!-- HERO -->
     <section class="hero">
-      <span class="badge">SALT LAKE CITY, UT • AUTOMATED SHOP INTAKE</span>
-      <h1>Stop losing bay bookings while your techs are under a hood.</h1>
+      <span class="badge">SALT LAKE CITY, UT • SHOP WEBSITES & AUTOMATED INTAKE</span>
+      <h1>Modern websites and instant quoting so you stop losing bay bookings.</h1>
       <p>
-        Wasatch Systems connects directly to your shop’s existing email and service price sheet—filtering out vendor spam, quoting standard jobs in 5 seconds, and flagging urgent repairs before customers call the shop down the street.
+        Most independent shops lose jobs in two places: an outdated website that fails on mobile, and inbox inquiries sitting unanswered while techs are under a hood. Wasatch Systems replaces slow sites with clean, fast storefronts and wires them into an automated quoting pipeline.
       </p>
       <div class="hero-actions">
         <a href="#request-quote" class="btn-primary" onclick="focusQuoteForm()">Request a Quote ↓</a>
@@ -407,32 +464,55 @@
       </div>
     </section>
 
-    <!-- HOW IT WORKS -->
-    <section>
+    <!-- WHAT WE BUILD -->
+    <section id="services">
       <h2>Built for how independent shops actually run</h2>
-      <p class="section-sub">No new CRM to learn and no generic chatbots guessing repair prices. Everything logs straight into a clean Google Sheet and drafts replies in your inbox.</p>
+      <p class="section-sub">Upgrade your website, automate your inbox, or deploy both together—no bloated monthly agency retainers and no complicated CRM to learn.</p>
       <div class="grid-3">
         <div class="card">
-          <span class="step-num">01 // INBOX GATEKEEPER</span>
-          <h3>Filters Out Vendor & Spam Noise</h3>
-          <p>Automatically separates real vehicle owners from NAPA/Worldpac parts promos, receipts, and cold sales emails so your lead tracker stays clean.</p>
+          <div>
+            <span class="step-num">01 // SIMPLE SHOP WEBSITES</span>
+            <h3>Fast, Mobile-First Website Overhauls</h3>
+            <p>Replace broken, slow, or outdated pages with a sharp, straightforward website built to turn local Google searches into booked bays.</p>
+          </div>
+          <ul class="card-list">
+            <li>Clean, mobile-ready layout &amp; fast load speeds</li>
+            <li>Clear service list, shop hours &amp; click-to-call</li>
+            <li>Custom quote intake form built right in</li>
+          </ul>
         </div>
-        <div class="card">
-          <span class="step-num">02 // LIVE MENU LOOKUP</span>
-          <h3>Quotes Your Exact Prices—Never Guesses</h3>
-          <p>Cross-references your shop’s actual Google Sheets price menu (including European/diesel surcharges) and marks complex jobs as <em>Custom Quote Required</em>.</p>
+
+        <div class="card featured">
+          <div>
+            <span class="step-num">02 // INBOX &amp; MENU AUTOMATION</span>
+            <h3>Quotes Your Exact Prices—Never Guesses</h3>
+            <p>Connects to your existing email and Google Sheets price menu—filtering out NAPA/Worldpac vendor spam and quoting standard jobs in seconds.</p>
+          </div>
+          <ul class="card-list">
+            <li>Separates real vehicle owners from vendor promos</li>
+            <li>Applies Euro/diesel surcharges from your price sheet</li>
+            <li>Marks complex jobs as <em>Custom Quote Required</em></li>
+          </ul>
         </div>
+
         <div class="card">
-          <span class="step-num">03 // URGENCY & DRAFT REPLY</span>
-          <h3>Flags Safety Issues & Drafts the Response</h3>
-          <p>Detects failing brakes, overheating, or no-start emergencies immediately and prepares a ready-to-send reply with price and turnaround time.</p>
+          <div>
+            <span class="step-num">03 // URGENCY &amp; DRAFT REPLIES</span>
+            <h3>Flags Safety Issues &amp; Logs Every Lead</h3>
+            <p>Catches grinding brakes, overheating, or no-start emergencies right away, logs clean lead rows to Google Sheets, and drafts ready-to-send replies.</p>
+          </div>
+          <ul class="card-list">
+            <li>Instant alerts for urgent safety repairs</li>
+            <li>Auto-populated Google Sheets job tracker</li>
+            <li>Pre-drafted reply with price &amp; bay turnaround</li>
+          </ul>
         </div>
       </div>
     </section>
 
     <!-- INTERACTIVE SIMULATOR -->
     <section id="live-demo">
-      <h2>Test the Intake & Quoting Engine</h2>
+      <h2>Test the Intake &amp; Quoting Engine</h2>
       <p class="section-sub">Click a sample incoming email below (or type your own) to see how the Gatekeeper and Price Menu logic process it in real time.</p>
       <div class="demo-wrapper">
         <div>
@@ -465,16 +545,16 @@
     <!-- REQUEST A QUOTE FORM SECTION -->
     <section id="request-quote" style="border-bottom:none;">
       <div class="quote-section-box" id="quoteBox">
-        <span class="step-num">SALT LAKE VALLEY FOUNDER PILOT • 48-HOUR SETUP</span>
-        <h2>Request a Custom Workflow Quote</h2>
+        <span class="step-num">SALT LAKE VALLEY FOUNDER PILOT • FAST TURNAROUND</span>
+        <h2>Request a Website or Workflow Quote</h2>
         <p class="section-sub" style="margin-bottom: 28px;">
-          Fill out your shop’s details below. Your submission goes straight into our intake sheet, and I’ll follow up within one business day with an exact setup scope—if it doesn’t save your front desk hours in the first 14 days, you don’t pay.
+          Fill out your shop’s details below. Your submission goes straight into our intake sheet, and I’ll follow up within one business day with an exact scope—if it doesn’t save your front desk hours in the first 14 days, you don’t pay.
         </p>
 
         <form id="businessQuoteForm">
           <div class="form-grid-2">
             <div>
-              <label for="q-name">Your Name & Role *</label>
+              <label for="q-name">Your Name &amp; Role *</label>
               <input type="text" id="q-name" name="name" placeholder="e.g. Mike Reynolds — Owner / Service Writer" required />
             </div>
             <div>
@@ -512,17 +592,17 @@
 
           <div class="form-grid-2">
             <div>
-              <label for="q-service">What Do You Want Automated? *</label>
+              <label for="q-service">What Do You Want Built? *</label>
               <select id="q-service" name="service">
-                <option value="Full Inbox Triage & Instant Quoting">Full Inbox Triage & Instant Quoting</option>
-                <option value="Website Quote Form -> Google Sheets">Website Quote Form → Google Sheets</option>
-                <option value="Missed-Call / SMS Lead Capture">Missed-Call / SMS Lead Capture</option>
-                <option value="Complete Shop Intake Bundle">Complete Shop Intake Bundle (Email + Web + SMS)</option>
+                <option value="Simple Shop Website + Automated Quote Intake">Simple Shop Website + Automated Quote Intake</option>
+                <option value="Simple Shop Website Build / Redesign">Simple Shop Website Build / Redesign Only</option>
+                <option value="Full Inbox Triage & Instant Quoting">Full Inbox Triage &amp; Instant Quoting</option>
+                <option value="Complete Shop Intake Bundle">Complete Shop Bundle (Website + Email + SMS)</option>
               </select>
             </div>
             <div>
-              <label for="q-current-tools">Current Email & Shop Software</label>
-              <input type="text" id="q-current-tools" name="current_tools" placeholder="e.g. Gmail + Tekmetric / Mitchell1 / Spreadsheets" />
+              <label for="q-current-tools">Current Website URL &amp; Shop Software</label>
+              <input type="text" id="q-current-tools" name="current_tools" placeholder="e.g. canyonviewauto.com • Gmail / Tekmetric" />
             </div>
           </div>
 
@@ -537,8 +617,8 @@
           </div>
 
           <div>
-            <label for="q-notes">Biggest Front-Desk Bottleneck or Specific Needs *</label>
-            <textarea id="q-notes" name="notes" rows="4" placeholder="Tell us where leads slip through the cracks (e.g. unanswered emails while on the floor, pricing European/diesel jobs, after-hours requests)..." required></textarea>
+            <label for="q-notes">Biggest Bottleneck or Website Needs *</label>
+            <textarea id="q-notes" name="notes" rows="4" placeholder="Tell us about your current site (or if you need one from scratch) and where customer quote requests slip through the cracks..." required></textarea>
           </div>
 
           <button type="submit" class="btn-primary" id="quoteSubmitBtn" style="width: 100%; font-size: 1.02rem; padding: 15px;">
@@ -670,8 +750,8 @@
 
     runSimulation();
 
-    // --- N8N WEBHOOK SUBMISSION ---
-    const N8N_WEBHOOK_URL = "https://hooks.wasatchsys.com/webhook-test/wasatch-quote";
+    // --- N8N WEBHOOK SUBMISSION (PRODUCTION URL) ---
+    const N8N_WEBHOOK_URL = "https://hooks.wasatchsys.com/webhook/wasatch-quote";
 
     const quoteForm = document.getElementById("businessQuoteForm");
     const quoteSubmitBtn = document.getElementById("quoteSubmitBtn");
