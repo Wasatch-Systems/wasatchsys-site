@@ -50,6 +50,7 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
+      gap: 12px;
     }
 
     .brand {
@@ -69,6 +70,12 @@
       border-radius: 2px;
     }
 
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
     .nav-cta {
       background: var(--surface-alt);
       color: var(--text);
@@ -79,9 +86,14 @@
       font-size: 0.9rem;
       font-weight: 500;
       transition: border-color 0.2s;
+      cursor: pointer;
     }
 
     .nav-cta:hover { border-color: var(--accent); }
+
+    @media (max-width: 600px) {
+      .nav-email { display: none; }
+    }
 
     /* Hero */
     .hero {
@@ -134,9 +146,11 @@
       border: none;
       cursor: pointer;
       transition: background 0.2s;
+      display: inline-block;
     }
 
     .btn-primary:hover { background: var(--accent-hover); }
+    .btn-primary:disabled { opacity: 0.65; cursor: not-allowed; }
 
     .btn-secondary {
       background: var(--surface);
@@ -147,6 +161,7 @@
       font-weight: 600;
       font-size: 0.98rem;
       border: 1px solid var(--border);
+      cursor: pointer;
     }
 
     .btn-secondary:hover { border-color: var(--muted); }
@@ -242,7 +257,7 @@
       margin-bottom: 6px;
     }
 
-    input, textarea {
+    input, textarea, select {
       width: 100%;
       background: var(--bg);
       border: 1px solid var(--border);
@@ -254,7 +269,7 @@
       margin-bottom: 14px;
     }
 
-    input:focus, textarea:focus {
+    input:focus, textarea:focus, select:focus {
       outline: none;
       border-color: var(--accent);
     }
@@ -318,6 +333,51 @@
 
     .pilot-details { max-width: 600px; }
 
+    /* Quote Modal */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.75);
+      backdrop-filter: blur(4px);
+      align-items: center;
+      justify-content: center;
+      z-index: 9999;
+      padding: 16px;
+    }
+
+    .modal-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      max-width: 480px;
+      width: 100%;
+      padding: 28px;
+      position: relative;
+      box-shadow: 0 24px 48px rgba(0, 0, 0, 0.5);
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 16px;
+      right: 18px;
+      background: none;
+      border: none;
+      color: var(--muted);
+      font-size: 1.5rem;
+      line-height: 1;
+      cursor: pointer;
+    }
+
+    .modal-close:hover { color: var(--text); }
+
+    .modal-status {
+      margin-top: 12px;
+      font-size: 0.88rem;
+      text-align: center;
+      min-height: 1.2em;
+    }
+
     footer {
       padding: 36px 0;
       color: var(--muted);
@@ -337,7 +397,10 @@
         <span class="brand-dot"></span>
         Wasatch Systems
       </div>
-      <a href="mailto:harlan@wasatchsys.com?subject=Shop%20Intake%20Walkthrough" class="nav-cta">harlan@wasatchsys.com</a>
+      <div class="nav-actions">
+        <a href="mailto:harlan@wasatchsys.com?subject=Shop%20Intake%20Walkthrough" class="nav-cta nav-email">harlan@wasatchsys.com</a>
+        <button type="button" class="btn-primary open-quote-modal" style="padding: 8px 16px; font-size: 0.9rem;">Request a Quote</button>
+      </div>
     </div>
   </header>
 
@@ -350,7 +413,7 @@
         Wasatch Systems connects directly to your shop’s existing email and service price sheet—filtering out vendor spam, quoting standard jobs in 5 seconds, and flagging urgent repairs before customers call the shop down the street.
       </p>
       <div class="hero-actions">
-        <a href="mailto:harlan@wasatchsys.com?subject=10-Minute%20Shop%20Demo" class="btn-primary">Book a 10-Min Walkthrough</a>
+        <button type="button" class="btn-primary open-quote-modal">Request a Quote</button>
         <a href="#live-demo" class="btn-secondary">Test the Quote Engine ↓</a>
       </div>
     </section>
@@ -421,7 +484,7 @@
           </p>
         </div>
         <div>
-          <a href="mailto:harlan@wasatchsys.com?subject=SLC%20Shop%20Pilot%20Inquiry" class="btn-primary">Email Harlan →</a>
+          <button type="button" class="btn-primary open-quote-modal">Request a Quote →</button>
         </div>
       </div>
     </section>
@@ -432,7 +495,47 @@
     <div>Built by Harlan Loso • <a href="mailto:harlan@wasatchsys.com" style="color:var(--muted);">harlan@wasatchsys.com</a></div>
   </footer>
 
+  <!-- REQUEST A QUOTE MODAL -->
+  <div class="modal-backdrop" id="quoteModal">
+    <div class="modal-card">
+      <button type="button" class="modal-close" id="closeQuoteModal" aria-label="Close">&times;</button>
+      <span class="step-num">48-HOUR SHOP SETUP</span>
+      <h3 style="font-size: 1.35rem; margin-bottom: 6px;">Request a Quote</h3>
+      <p style="color: var(--muted); font-size: 0.9rem; margin-bottom: 18px;">
+        Tell us a bit about your shop and what you want automated. Your details go straight to our intake sheet.
+      </p>
+
+      <form id="quoteForm">
+        <label for="q-name">Your Name & Shop Name *</label>
+        <input type="text" id="q-name" name="name" placeholder="e.g. Mike — Wasatch Auto Repair" required />
+
+        <label for="q-email">Email Address *</label>
+        <input type="email" id="q-email" name="email" placeholder="mike@yourshop.com" required />
+
+        <label for="q-phone">Phone Number</label>
+        <input type="tel" id="q-phone" name="phone" placeholder="801-555-0199" />
+
+        <label for="q-service">Primary Workflow Needed</label>
+        <select id="q-service" name="service">
+          <option value="Full Inbox Triage & Auto-Quoting">Full Inbox Triage & Auto-Quoting</option>
+          <option value="Website Quote Form -> Google Sheets">Website Quote Form → Google Sheets</option>
+          <option value="SMS / Missed-Call Lead Capture">SMS / Missed-Call Lead Capture</option>
+          <option value="Custom Shop Automation">Custom Shop Automation</option>
+        </select>
+
+        <label for="q-notes">Current Bottleneck or Details *</label>
+        <textarea id="q-notes" name="notes" rows="3" placeholder="How many quote emails/calls do you get per week, and what do you use for pricing?" required></textarea>
+
+        <button type="submit" class="btn-primary" id="quoteSubmitBtn" style="width: 100%; margin-top: 4px;">
+          Submit Quote Request →
+        </button>
+        <div class="modal-status" id="quoteFormStatus"></div>
+      </form>
+    </div>
+  </div>
+
   <script>
+    // --- LIVE QUOTE ENGINE SIMULATOR ---
     const presets = {
       bmw: {
         from: "Chloe Park <chloe.park@example.com>",
@@ -470,7 +573,6 @@
       const text = (subject + " " + body).toLowerCase();
       const out = document.getElementById("sim-output");
 
-      // Gatekeeper check
       if (text.includes("napa") || text.includes("wholesale") || text.includes("20% off") || text.includes("unsubscribe")) {
         out.innerHTML = `
           <div>
@@ -537,6 +639,44 @@
     }
 
     runSimulation();
-  </script>
-</body>
-</html>
+
+    // --- QUOTE MODAL & N8N WEBHOOK SUBMISSION ---
+    const N8N_WEBHOOK_URL = "https://wasatchsystems.app.n8n.cloud/webhook-test/wasatch-quote";
+
+    const quoteModal = document.getElementById("quoteModal");
+    const closeQuoteModalBtn = document.getElementById("closeQuoteModal");
+    const quoteForm = document.getElementById("quoteForm");
+    const quoteSubmitBtn = document.getElementById("quoteSubmitBtn");
+    const quoteFormStatus = document.getElementById("quoteFormStatus");
+
+    document.querySelectorAll(".open-quote-modal").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        quoteModal.style.display = "flex";
+      });
+    });
+
+    closeQuoteModalBtn.addEventListener("click", () => {
+      quoteModal.style.display = "none";
+    });
+
+    quoteModal.addEventListener("click", (e) => {
+      if (e.target === quoteModal) quoteModal.style.display = "none";
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && quoteModal.style.display === "flex") {
+        quoteModal.style.display = "none";
+      }
+    });
+
+    quoteForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      quoteSubmitBtn.disabled = true;
+      quoteSubmitBtn.textContent = "Sending to Intake...";
+      quoteFormStatus.textContent = "";
+
+      const formData = Object.fromEntries(new FormData(quoteForm).entries());
+      const payload = {
+        name: formData.name.trim(),
+        email: formData.email.trim(),
+        phone: formData.phone.trim
