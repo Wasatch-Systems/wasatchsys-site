@@ -670,7 +670,7 @@
     runSimulation();
 
     // --- N8N WEBHOOK SUBMISSION ---
-    const N8N_WEBHOOK_URL = "https://wasatchsystems.app.n8n.cloud/webhook/wasatch-quote";
+    const N8N_WEBHOOK_URL = "https://hooks.wasatchsys.com/webhook/wasatch-quote";
 
     const quoteForm = document.getElementById("businessQuoteForm");
     const quoteSubmitBtn = document.getElementById("quoteSubmitBtn");
@@ -716,7 +716,7 @@
         quoteForm.reset();
       } catch (err) {
         quoteFormFeedback.className = "form-feedback error";
-        quoteFormFeedback.textContent = "Submission failed (make sure the n8n test webhook is listening). You can also email harlan@wasatchsys.com directly.";
+        quoteFormFeedback.textContent = "Submission failed. You can also email harlan@wasatchsys.com directly.";
       } finally {
         quoteSubmitBtn.disabled = false;
         quoteSubmitBtn.textContent = "Submit Quote Request →";
