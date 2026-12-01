@@ -409,6 +409,45 @@
       color: var(--red);
     }
 
+    /* About Section */
+    .about-card {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 24px 28px;
+    }
+
+    .about-photo {
+      width: 88px;
+      height: 88px;
+      border-radius: 10px;
+      object-fit: cover;
+      border: 1px solid var(--border);
+      flex-shrink: 0;
+    }
+
+    .about-copy h3 {
+      font-size: 1.08rem;
+      margin-bottom: 4px;
+    }
+
+    .about-copy p {
+      color: var(--muted);
+      font-size: 0.92rem;
+      line-height: 1.55;
+    }
+
+    @media (max-width: 600px) {
+      .about-card {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 22px;
+      }
+    }
+
     footer {
       padding: 36px 0;
       color: var(--muted);
@@ -444,6 +483,7 @@
       <div class="nav-actions">
         <a href="#services" class="nav-link">What We Build</a>
         <a href="#live-demo" class="nav-link">Live Demo</a>
+        <a href="#about" class="nav-link">About</a>
         <a href="mailto:harlan@wasatchsys.com?subject=Shop%20Website%20%26%20Intake%20Walkthrough" class="nav-cta nav-email">harlan@wasatchsys.com</a>
         <a href="#request-quote" class="btn-primary" onclick="focusQuoteForm()" style="padding: 8px 16px; font-size: 0.9rem;">Request a Quote</a>
       </div>
@@ -543,7 +583,7 @@
     </section>
 
     <!-- REQUEST A QUOTE FORM SECTION -->
-    <section id="request-quote" style="border-bottom:none;">
+    <section id="request-quote">
       <div class="quote-section-box" id="quoteBox">
         <span class="step-num">SALT LAKE VALLEY FOUNDER PILOT • FAST TURNAROUND</span>
         <h2>Request a Website or Workflow Quote</h2>
@@ -627,6 +667,20 @@
 
           <div class="form-feedback" id="quoteFormFeedback"></div>
         </form>
+      </div>
+    </section>
+
+    <!-- BRIEF ABOUT ME -->
+    <section id="about" style="border-bottom:none; padding: 48px 0;">
+      <div class="about-card">
+        <img src="bioflick.jpg" alt="Harlan Loso" class="about-photo" />
+        <div class="about-copy">
+          <span class="step-num" style="margin-bottom: 4px;">ABOUT THE BUILDER // SALT LAKE CITY, UT</span>
+          <h3>Harlan Loso — Founder, Wasatch Systems</h3>
+          <p>
+            Mechanical engineering student at the University of Utah with a hands-on background in engine swaps, fabrication, and shop diagnostics. I build straightforward websites and automated intake workflows so independent shops spend less time buried in emails and more time turning wrenches.
+          </p>
+        </div>
       </div>
     </section>
   </main>
